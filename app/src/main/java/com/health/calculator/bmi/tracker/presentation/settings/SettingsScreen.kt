@@ -588,7 +588,7 @@ fun SettingsScreen(
                                 onCheckedChange = viewModel::toggleProductAnalytics
                             )
                             Text(
-                                text = "Only feature events such as screens opened are shared. Health values, notes, AI messages, profile details and direct identifiers are never added to events. You can change this any time.",
+                                text = "Only feature events such as screens opened are shared. Health values, notes, profile details and direct identifiers are never added to events. You can change this any time.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(start = 66.dp, end = 16.dp, bottom = 12.dp)
@@ -1074,7 +1074,7 @@ private fun MedicalDisclaimerCard() {
                 text = """
 This app provides health, fitness, and wellness information for educational and informational purposes only.
 
-Results from calculators, trackers, wellness scores, recommendations, and AI features are estimates and must not be interpreted as medical diagnoses.
+Results from calculators, trackers, wellness scores and recommendations are estimates and must not be interpreted as medical diagnoses.
 
 This app is not a medical device and does not replace professional medical advice, diagnosis, treatment, or emergency care.
 

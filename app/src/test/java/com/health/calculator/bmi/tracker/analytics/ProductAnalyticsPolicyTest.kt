@@ -66,7 +66,6 @@ class ProductAnalyticsPolicyTest {
             "weight_logged",
             "health_connect_connected",
             "insight_opened",
-            "ai_assistant_opened",
             "weekly_report_opened",
             "reminder_enabled"
         )))

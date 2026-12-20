@@ -87,13 +87,13 @@ class ForestMainScreensTest(private val themeMode: ThemeMode) {
         val insights = DeterministicInsightEngine.generate(DeterministicInsightInput(LocalDate.of(2026, 10, 26)))
         var action = ""
         show(Screen.Insights.route) {
-            InsightsHubScreen({action="weekly"}, {action="trends"}, {action="ai"}, {action="milestones"}, {action="learn"}, {action="history"}, insights, {action=it})
+            InsightsHubScreen({action="weekly"}, {action="trends"}, {action="milestones"}, {action="learn"}, {action="history"}, insights, {action=it})
         }
         verifyVisibleText("insights")
         compose.onNodeWithText(insights.first().message).assertIsDisplayed()
         compose.onNodeWithText("View detail").performClick()
         compose.runOnIdle { assertEquals(insights.first().actionRoute, action) }
-        listOf("Weekly wellness summary" to "weekly", "Trends" to "trends", "AI Wellness Assistant" to "ai", "Milestones" to "milestones", "Learn" to "learn", "All history" to "history").forEach { (title, expected) ->
+        listOf("Weekly wellness summary" to "weekly", "Trends" to "trends", "Milestones" to "milestones", "Learn" to "learn", "All history" to "history").forEach { (title, expected) ->
             compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(title))
             compose.onNodeWithText(title).performClick()
             compose.runOnIdle { assertEquals(expected, action) }
