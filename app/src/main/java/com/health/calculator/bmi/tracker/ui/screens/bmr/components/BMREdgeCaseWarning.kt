@@ -1,6 +1,7 @@
 // File: com/health/calculator/bmi/tracker/ui/screens/bmr/components/BMREdgeCaseWarning.kt
 package com.health.calculator.bmi.tracker.ui.screens.bmr.components
 
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailColors as AppColors
 import androidx.compose.ui.res.stringResource
 import com.health.calculator.bmi.tracker.R
 
@@ -36,7 +37,7 @@ fun BMRWarningCards(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp),
             colors = CardDefaults.cardColors(
-                containerColor = HealthColors.Caution.copy(alpha = 0.1f)
+                containerColor = AppColors.surface(HealthColors.Caution.copy(alpha = 0.1f))
             ),
             border = androidx.compose.foundation.BorderStroke(
                 0.5.dp, HealthColors.Caution.copy(alpha = 0.3f)
@@ -47,15 +48,15 @@ fun BMRWarningCards(
                     Icon(
                         imageVector = Icons.Outlined.Warning,
                         contentDescription = null,
-                        tint = HealthColors.Caution,
+                        tint = if (AppColors.active) AppColors.Accent else HealthColors.Caution,
                         modifier = Modifier.size(19.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = stringResource(R.string.txt_note),
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp),
                         fontWeight = FontWeight.Bold,
-                        color = HealthColors.Caution
+                        color = AppColors.text(HealthColors.Caution)
                     )
                 }
                 Spacer(modifier = Modifier.height(6.dp))
@@ -67,15 +68,15 @@ fun BMRWarningCards(
                         Icon(
                             imageVector = Icons.Outlined.Info,
                             contentDescription = null,
-                            tint = HealthColors.Caution,
+                            tint = if (AppColors.active) AppColors.Accent else HealthColors.Caution,
                             modifier = Modifier.size(15.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = warning,
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            lineHeight = 16.sp
+                            lineHeight = 20.sp
                         )
                     }
                 }

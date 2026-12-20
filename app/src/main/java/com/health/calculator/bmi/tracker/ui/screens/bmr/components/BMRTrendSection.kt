@@ -1,6 +1,7 @@
 // File: com/health/calculator/bmi/tracker/ui/screens/bmr/components/BMRTrendSection.kt
 package com.health.calculator.bmi.tracker.ui.screens.bmr.components
 
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailColors as AppColors
 import androidx.compose.ui.res.stringResource
 import com.health.calculator.bmi.tracker.R
 
@@ -37,8 +38,6 @@ import com.health.calculator.bmi.tracker.ui.theme.HealthColors
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-private val BMRLineColor = CalculatorColors.BMR
-private val TDEELineColor = HealthColors.Info
 
 private fun bmrInsightIcon(insight: BMRChangeInsight): ImageVector = when (insight) {
     BMRChangeInsight.NO_DATA -> Icons.Outlined.ShowChart
@@ -89,7 +88,7 @@ fun BMRTrendSection(
                         )
                         Text(
                             text = "${stats.totalReadings} reading${if (stats.totalReadings != 1) "s" else ""} recorded",
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -111,7 +110,7 @@ fun BMRTrendSection(
                             points = historyPoints,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(220.dp)
+                                .height((240 * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).dp)
                         )
 
                         Spacer(modifier = Modifier.height(6.dp))
@@ -144,7 +143,7 @@ private fun EmptyTrendState() {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+            containerColor = AppColors.surface(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
         )
     ) {
         Column(
@@ -169,7 +168,7 @@ private fun EmptyTrendState() {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.txt_save_your_first_bmr_calculatio),
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 lineHeight = 18.sp
@@ -180,6 +179,9 @@ private fun EmptyTrendState() {
 
 @Composable
 private fun SingleReadingState(stats: BMRTrendStats) {
+    val restingInk = AppColors.Accent
+    val dailyInk = AppColors.Success
+
     Column {
         // Show current stats
         Row(
@@ -190,14 +192,14 @@ private fun SingleReadingState(stats: BMRTrendStats) {
                 label = "Current BMR",
                 value = "${stats.currentBMR.toInt()}",
                 unit = "kcal/day",
-                color = BMRLineColor,
+                color = restingInk,
                 modifier = Modifier.weight(1f)
             )
             SingleStatCard(
                 label = "Current TDEE",
                 value = "${stats.currentTDEE.toInt()}",
                 unit = "kcal/day",
-                color = TDEELineColor,
+                color = dailyInk,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -208,7 +210,7 @@ private fun SingleReadingState(stats: BMRTrendStats) {
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
+                containerColor = AppColors.surface(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f))
             )
         ) {
             Row(
@@ -224,7 +226,7 @@ private fun SingleReadingState(stats: BMRTrendStats) {
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = stringResource(R.string.txt_great_start_save_another_bmr_r),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     lineHeight = 18.sp
                 )
@@ -244,7 +246,7 @@ private fun SingleStatCard(
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.06f)),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface(color.copy(alpha = 0.06f))),
         border = androidx.compose.foundation.BorderStroke(0.5.dp, color.copy(alpha = 0.15f))
     ) {
         Column(
@@ -253,7 +255,7 @@ private fun SingleStatCard(
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(4.dp))
@@ -261,12 +263,12 @@ private fun SingleStatCard(
                 text = value,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = color
+                color = AppColors.text(color)
             )
             Text(
                 text = unit,
-                style = MaterialTheme.typography.labelSmall,
-                color = color.copy(alpha = 0.7f)
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
+                color = AppColors.text(color.copy(alpha = 0.7f))
             )
         }
     }
@@ -321,7 +323,7 @@ private fun PreviousComparisonBadge(stats: BMRTrendStats) {
                 text = text,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.SemiBold,
-                color = color
+                color = AppColors.text(color)
             )
         }
     }
@@ -335,6 +337,9 @@ private fun BMRTDEEGraph(
     points: List<BMRHistoryPoint>,
     modifier: Modifier = Modifier
 ) {
+    val restingInk = AppColors.Accent
+    val dailyInk = AppColors.Success
+
     var selectedPointIndex by remember { mutableIntStateOf(-1) }
     val textMeasurer = rememberTextMeasurer()
     val gridColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
@@ -367,7 +372,7 @@ private fun BMRTDEEGraph(
         Canvas(
             modifier = modifier.pointerInput(points) {
                 detectTapGestures { offset ->
-                    val paddingLeft = 50.dp.toPx()
+                    val paddingLeft = maxOf(50.dp.toPx(), 14.sp.toPx() * 4.2f)
                     val paddingRight = 16.dp.toPx()
                     val chartWidth = size.width - paddingLeft - paddingRight
 
@@ -380,10 +385,10 @@ private fun BMRTDEEGraph(
                 }
             }
         ) {
-            val paddingLeft = 50.dp.toPx()
+            val paddingLeft = maxOf(50.dp.toPx(), 14.sp.toPx() * 4.2f)
             val paddingRight = 16.dp.toPx()
             val paddingTop = 16.dp.toPx()
-            val paddingBottom = 30.dp.toPx()
+            val paddingBottom = maxOf(30.dp.toPx(), 14.sp.toPx() * 2.4f)
 
             val chartWidth = size.width - paddingLeft - paddingRight
             val chartHeight = size.height - paddingTop - paddingBottom
@@ -410,7 +415,7 @@ private fun BMRTDEEGraph(
 
                 val label = textMeasurer.measure(
                     "${value.toInt()}",
-                    TextStyle(fontSize = 9.sp, color = labelColor)
+                    TextStyle(fontSize = 14.sp, color = labelColor)
                 )
                 drawText(label, topLeft = Offset(2.dp.toPx(), y - label.size.height / 2))
             }
@@ -425,7 +430,7 @@ private fun BMRTDEEGraph(
                     val x = indexToX(i)
                     val dateLabel = textMeasurer.measure(
                         points[i].dateLabel,
-                        TextStyle(fontSize = 8.sp, color = labelColor)
+                        TextStyle(fontSize = 14.sp, color = labelColor)
                     )
                     drawText(
                         dateLabel,
@@ -459,8 +464,8 @@ private fun BMRTDEEGraph(
                 tdeeFillPath.lineTo(indexToX(points.lastIndex), paddingTop + chartHeight)
                 tdeeFillPath.close()
 
-                drawPath(tdeeFillPath, TDEELineColor.copy(alpha = 0.06f))
-                drawPath(tdeePath, TDEELineColor.copy(alpha = 0.5f), style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
+                drawPath(tdeeFillPath, dailyInk.copy(alpha = 0.06f))
+                drawPath(tdeePath, dailyInk, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
 
                 // BMR line
                 val bmrPath = Path()
@@ -483,8 +488,8 @@ private fun BMRTDEEGraph(
                 bmrFillPath.lineTo(indexToX(points.lastIndex), paddingTop + chartHeight)
                 bmrFillPath.close()
 
-                drawPath(bmrFillPath, BMRLineColor.copy(alpha = 0.08f))
-                drawPath(bmrPath, BMRLineColor, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
+                drawPath(bmrFillPath, restingInk.copy(alpha = 0.08f))
+                drawPath(bmrPath, restingInk, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
             }
 
             // Data points
@@ -496,19 +501,19 @@ private fun BMRTDEEGraph(
                 val dotSize = if (isSelected) 7.dp.toPx() else 4.dp.toPx()
 
                 // TDEE dot
-                drawCircle(TDEELineColor.copy(alpha = 0.4f), dotSize * 0.8f, Offset(x, tdeeY))
+                drawCircle(dailyInk, dotSize * 0.8f, Offset(x, tdeeY))
 
                 // BMR dot
                 if (isSelected) {
-                    drawCircle(BMRLineColor.copy(alpha = 0.2f), dotSize * 2f, Offset(x, bmrY))
+                    drawCircle(restingInk.copy(alpha = 0.2f), dotSize * 2f, Offset(x, bmrY))
                 }
                 drawCircle(surfaceColor, dotSize, Offset(x, bmrY))
-                drawCircle(BMRLineColor, dotSize * 0.7f, Offset(x, bmrY))
+                drawCircle(restingInk, dotSize * 0.7f, Offset(x, bmrY))
 
                 // Vertical guide line when selected
                 if (isSelected) {
                     drawLine(
-                        BMRLineColor.copy(alpha = 0.15f),
+                        restingInk.copy(alpha = 0.15f),
                         Offset(x, paddingTop),
                         Offset(x, paddingTop + chartHeight),
                         1.dp.toPx(),
@@ -520,35 +525,40 @@ private fun BMRTDEEGraph(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PointTooltip(point: BMRHistoryPoint) {
+    val restingInk = AppColors.Accent
+    val dailyInk = AppColors.Success
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.9f)
+            containerColor = AppColors.SurfaceAlt
         )
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(
                 text = point.dateLabel,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.7f)
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
+                color = AppColors.text(AppColors.Secondary)
             )
             Spacer(modifier = Modifier.height(4.dp))
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly
+                horizontalArrangement = Arrangement.spacedBy(18.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                TooltipItem("BMR", "${point.bmr.toInt()} kcal", BMRLineColor)
-                TooltipItem("TDEE", "${point.tdee.toInt()} kcal", TDEELineColor)
-                TooltipItem("Weight", "${String.format(java.util.Locale.getDefault(), "%.1f", point.weightKg)} kg", MaterialTheme.colorScheme.inverseOnSurface)
+                TooltipItem("BMR", "${point.bmr.toInt()} kcal", restingInk)
+                TooltipItem("TDEE", "${point.tdee.toInt()} kcal", dailyInk)
+                TooltipItem("Weight", "${String.format(java.util.Locale.getDefault(), "%.1f", point.weightKg)} kg", AppColors.Text)
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = "${point.formulaName} • ${point.activityLevel}",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.5f),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
+                color = AppColors.text(AppColors.Secondary),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -561,29 +571,32 @@ private fun TooltipItem(label: String, value: String, color: Color) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = color.copy(alpha = 0.8f),
-            fontSize = 9.sp
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
+            color = AppColors.text(color.copy(alpha = 0.8f)),
+            fontSize = 14.sp
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp),
             fontWeight = FontWeight.Bold,
-            color = color
+            color = AppColors.text(color)
         )
     }
 }
 
 @Composable
 private fun GraphLegend() {
+    val restingInk = AppColors.Accent
+    val dailyInk = AppColors.Success
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        LegendDot(color = BMRLineColor, label = "BMR")
+        LegendDot(color = restingInk, label = "BMR")
         Spacer(modifier = Modifier.width(20.dp))
-        LegendDot(color = TDEELineColor, label = "TDEE")
+        LegendDot(color = dailyInk, label = "TDEE")
     }
 }
 
@@ -599,7 +612,7 @@ private fun LegendDot(color: Color, label: String) {
         Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontWeight = FontWeight.Medium
         )
@@ -611,6 +624,8 @@ private fun LegendDot(color: Color, label: String) {
 // ============================================================
 @Composable
 private fun TrendStatisticsGrid(stats: BMRTrendStats) {
+    val restingInk = AppColors.Accent
+
     Column {
         Text(
             text = stringResource(R.string.txt_statistics),
@@ -628,7 +643,7 @@ private fun TrendStatisticsGrid(stats: BMRTrendStats) {
                 label = "Current",
                 value = "${stats.currentBMR.toInt()}",
                 unit = "kcal",
-                color = BMRLineColor,
+                color = restingInk,
                 modifier = Modifier.weight(1f)
             )
             TrendStatCard(
@@ -669,7 +684,7 @@ private fun TrendStatisticsGrid(stats: BMRTrendStats) {
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = changeColor.copy(alpha = 0.06f)
+                    containerColor = AppColors.surface(changeColor.copy(alpha = 0.06f))
                 )
             ) {
                 Row(
@@ -681,7 +696,7 @@ private fun TrendStatisticsGrid(stats: BMRTrendStats) {
                 ) {
                     Text(
                         text = stringResource(R.string.txt_change_from_first_reading),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -689,7 +704,7 @@ private fun TrendStatisticsGrid(stats: BMRTrendStats) {
                             text = "$sign${stats.changeFromFirst.toInt()} kcal",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold,
-                            color = changeColor
+                            color = AppColors.text(changeColor)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Surface(
@@ -698,9 +713,9 @@ private fun TrendStatisticsGrid(stats: BMRTrendStats) {
                         ) {
                             Text(
                                 text = "$sign${stats.changePercentFromFirst.roundToInt()}%",
-                                style = MaterialTheme.typography.labelSmall,
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
                                 fontWeight = FontWeight.Bold,
-                                color = changeColor,
+                                color = AppColors.text(changeColor),
                                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
                             )
                         }
@@ -722,7 +737,7 @@ private fun TrendStatCard(
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(10.dp),
-        colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.06f)),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface(color.copy(alpha = 0.06f))),
         border = androidx.compose.foundation.BorderStroke(0.5.dp, color.copy(alpha = 0.12f))
     ) {
         Column(
@@ -731,22 +746,22 @@ private fun TrendStatCard(
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 9.sp
+                fontSize = 14.sp
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = value,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = color
+                color = AppColors.text(color)
             )
             Text(
                 text = unit,
-                style = MaterialTheme.typography.labelSmall,
-                color = color.copy(alpha = 0.6f),
-                fontSize = 9.sp
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
+                color = AppColors.text(color.copy(alpha = 0.6f)),
+                fontSize = 14.sp
             )
         }
     }
@@ -769,7 +784,7 @@ private fun InsightCard(stats: BMRTrendStats) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = bgColor),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface(bgColor)),
         border = androidx.compose.foundation.BorderStroke(0.5.dp, borderColor)
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
@@ -791,7 +806,7 @@ private fun InsightCard(stats: BMRTrendStats) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = insight.message,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 lineHeight = 18.sp
             )
@@ -817,9 +832,9 @@ private fun InsightCard(stats: BMRTrendStats) {
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "Weight changed ${wSign}${String.format(java.util.Locale.getDefault(), "%.1f", stats.weightChange)} kg since last reading",
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = 11.sp
+                            fontSize = 14.sp
                         )
                     }
                 }

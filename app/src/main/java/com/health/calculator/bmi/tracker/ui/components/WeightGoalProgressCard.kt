@@ -1,5 +1,6 @@
 package com.health.calculator.bmi.tracker.ui.components
 
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailColors as AppColors
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -36,10 +37,10 @@ fun WeightGoalProgressCard(
     )
 
     val progressColor = when {
-        progress.isGoalReached -> HealthColors.Healthy
-        completion >= 0.75f -> HealthColors.Info
-        completion >= 0.5f -> HealthColors.BelowNormal
-        completion >= 0.25f -> HealthColors.Warning
+        progress.isGoalReached -> (if (AppColors.active) AppColors.Success else HealthColors.Healthy)
+        completion >= 0.75f -> (if (AppColors.active) AppColors.Accent else HealthColors.Info)
+        completion >= 0.5f -> (if (AppColors.active) AppColors.Accent else HealthColors.BelowNormal)
+        completion >= 0.25f -> (if (AppColors.active) AppColors.Warning else HealthColors.Warning)
         else -> MaterialTheme.colorScheme.primary
     }
 
@@ -47,14 +48,14 @@ fun WeightGoalProgressCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (progress.isGoalReached)
-                HealthColors.Healthy.copy(alpha = 0.1f)
-            else MaterialTheme.colorScheme.surface
+            containerColor = AppColors.surface(if (progress.isGoalReached)
+                (if (AppColors.active) AppColors.Success else HealthColors.Healthy).copy(alpha = 0.1f)
+            else MaterialTheme.colorScheme.surface)
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Row(
+            SupportingWrapRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -63,15 +64,15 @@ fun WeightGoalProgressCard(
                     text = if (progress.isGoalReached) "Goal reached" else "Goal progress",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = if (progress.isGoalReached) HealthColors.Healthy
-                    else MaterialTheme.colorScheme.onSurface
+                    color = AppColors.text(if (progress.isGoalReached) (if (AppColors.active) AppColors.Success else HealthColors.Healthy)
+                    else MaterialTheme.colorScheme.onSurface)
                 )
 
                 if (progress.isGoalReached) {
                     Icon(
                         imageVector = Icons.Default.EmojiEvents,
                         contentDescription = "Goal reached",
-                        tint = HealthColors.Warning,
+                        tint = (if (AppColors.active) AppColors.Warning else HealthColors.Warning),
                         modifier = Modifier.size(28.dp)
                     )
                 }
@@ -99,7 +100,7 @@ fun WeightGoalProgressCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             // Percentage and remaining
-            Row(
+            SupportingWrapRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -107,7 +108,7 @@ fun WeightGoalProgressCard(
                     text = "${(completion * 100).toInt()}% complete",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = progressColor
+                    color = AppColors.text(progressColor)
                 )
                 if (!progress.isGoalReached) {
                     Text(
@@ -187,7 +188,7 @@ fun WeightGoalProgressCard(
                 Text(
                     text = "Next milestone: $nextMilestone%",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
                 )
             }
         }
@@ -212,8 +213,8 @@ private fun GoalInfoItem(
             style = if (isHighlighted) MaterialTheme.typography.titleMedium
             else MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
-            color = if (isHighlighted) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.onSurface
+            color = AppColors.text(if (isHighlighted) MaterialTheme.colorScheme.primary
+            else MaterialTheme.colorScheme.onSurface)
         )
         Text(
             text = unit,

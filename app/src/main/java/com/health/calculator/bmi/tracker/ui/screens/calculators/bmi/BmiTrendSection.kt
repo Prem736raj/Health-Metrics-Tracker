@@ -1,7 +1,16 @@
 package com.health.calculator.bmi.tracker.ui.screens.calculators.bmi
 
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailColors as AppColors
 import androidx.compose.ui.res.stringResource
 import com.health.calculator.bmi.tracker.R
+import com.health.calculator.bmi.tracker.ui.components.detail.ChartReadings
+import com.health.calculator.bmi.tracker.ui.components.detail.ChartPointPicker
+import com.health.calculator.bmi.tracker.ui.components.detail.trendAxisLabels
+import com.health.calculator.bmi.tracker.ui.components.detail.trendTickIndices
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -64,6 +73,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -138,7 +148,7 @@ fun BmiTrendSection(
                 Text(
                     stringResource(R.string.txt_loading_trend_data),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                    color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }
         } else if (!trendData.hasEnoughData) {
@@ -147,7 +157,12 @@ fun BmiTrendSection(
                 visible = showContent,
                 enter = fadeIn(tween(400, delayMillis = 200))
             ) {
-                NotEnoughDataCard(readingsCount = trendData.stats.totalReadings)
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    trendData.points.lastOrNull()?.let { point ->
+                        PointTooltip(point = point, onDismiss = null)
+                    }
+                    NotEnoughDataCard(readingsCount = trendData.stats.totalReadings)
+                }
             }
         } else {
             // ── Comparison Card ────────────────────────────────────────
@@ -190,11 +205,13 @@ fun BmiTrendSection(
 
 @Composable
 private fun TrendHeader(readingsCount: Int) {
+
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = TrendAccent.copy(alpha = 0.05f)
+            containerColor = AppColors.surface(TrendAccent.copy(alpha = 0.05f))
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
@@ -217,7 +234,7 @@ private fun TrendHeader(readingsCount: Int) {
             ) {
                 Icon(
                     Icons.Outlined.Timeline, null,
-                    tint = TrendAccent,
+                    tint = AppColors.icon(TrendAccent),
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -230,8 +247,8 @@ private fun TrendHeader(readingsCount: Int) {
                 )
                 Text(
                     "$readingsCount reading${if (readingsCount != 1) "s" else ""} tracked",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }
         }
@@ -257,7 +274,7 @@ private fun NotEnoughDataCard(readingsCount: Int) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f)
+            containerColor = AppColors.surface(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f))
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
@@ -278,7 +295,7 @@ private fun NotEnoughDataCard(readingsCount: Int) {
             ) {
                 Icon(
                     Icons.Filled.BarChart, null,
-                    tint = TrendAccent.copy(alpha = 0.5f),
+                    tint = AppColors.icon(TrendAccent),
                     modifier = Modifier.size(32.dp)
                 )
             }
@@ -300,44 +317,13 @@ private fun NotEnoughDataCard(readingsCount: Int) {
                 else
                     "You have $readingsCount reading so far. Calculate your BMI again later to see how your trend changes over time!",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                 textAlign = TextAlign.Center,
                 lineHeight = 22.sp
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(
-                    Icons.Outlined.Timeline to "Track weekly",
-                    Icons.Outlined.TrendingUp to "See trends",
-                    Icons.Outlined.Flag to "Set goals"
-                ).forEach { (icon, label) ->
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = TrendAccent.copy(alpha = 0.06f),
-                        border = androidx.compose.foundation.BorderStroke(0.5.dp, TrendAccent.copy(alpha = 0.15f))
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = icon,
-                                contentDescription = null,
-                                tint = TrendAccent.copy(alpha = 0.7f),
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                label,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                                color = TrendAccent.copy(alpha = 0.7f)
-                            )
-                        }
-                    }
-                }
-            }
         }
     }
 }
@@ -401,13 +387,13 @@ private fun ComparisonCard(stats: BmiTrendStats) {
                 Text(
                     text = "$changeText since last check",
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = changeColor
+                    color = AppColors.text(changeColor)
                 )
                 if (timeSince.isNotEmpty()) {
                     Text(
                         text = "Previous: ${String.format("%.1f", stats.previousBmi)} • $timeSince",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                 }
             }
@@ -416,12 +402,12 @@ private fun ComparisonCard(stats: BmiTrendStats) {
                 Text(
                     text = String.format("%.1f", stats.currentBmi),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = bmiCategoryColor(stats.currentCategory)
+                    color = AppColors.text(bmiCategoryColor(stats.currentCategory))
                 )
                 Text(
                     stringResource(R.string.txt_current),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
+                    color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }
         }
@@ -430,9 +416,10 @@ private fun ComparisonCard(stats: BmiTrendStats) {
 
 // ─── BMI Trend Graph ──────────────────────────────────────────────────────────
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
-    var selectedPoint by remember { mutableStateOf<BmiTrendPoint?>(null) }
+    var selectedPoint by remember(points) { mutableStateOf<BmiTrendPoint?>(null) }
 
     // Animate line drawing
     val lineProgress = remember { Animatable(0f) }
@@ -456,7 +443,7 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f)
+            containerColor = AppColors.surface(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f))
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
@@ -489,8 +476,13 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
             }
 
             // Graph
-            val graphHeight = 200.dp
+            val graphHeight = (220 * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).dp
+            val chartPadding = with(androidx.compose.ui.platform.LocalDensity.current) { maxOf(36.dp.toPx(), 14.sp.toPx() * 2.4f) }
             val surfaceVariant = MaterialTheme.colorScheme.onSurfaceVariant
+            val darkChart = AppColors.isDark
+            val graphLine = AppColors.accent(GraphLineColor)
+            val pointHalo = AppColors.Surface
+            val xLabels = trendAxisLabels(points.map { it.timestamp })
 
             Box(
                 modifier = Modifier
@@ -500,11 +492,12 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
                 Canvas(
                     modifier = Modifier
                         .fillMaxSize()
+                        .semantics { contentDescription = "BMI chart, ${points.size} readings. Use Select a reading or BMI readings for values." }
                         .pointerInput(points) {
                             detectTapGestures { offset ->
                                 if (points.isEmpty()) return@detectTapGestures
                                 val width = size.width.toFloat()
-                                val padding = 40f
+                                val padding = chartPadding
                                 val graphWidth = width - padding * 2
 
                                 // Find nearest point
@@ -522,14 +515,14 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
 
                     val width = size.width
                     val height = size.height
-                    val padding = 40f
+                    val padding = chartPadding
                     val graphWidth = width - padding * 2
                     val graphHeight2 = height - padding * 2
 
                     // BMI range for y-axis
                     val allValues = points.map { it.bmiValue }
-                    val minBmi = (allValues.min() - 2).coerceAtLeast(12.0)
-                    val maxBmi = (allValues.max() + 2).coerceAtMost(50.0)
+                    val minBmi = (allValues.min() - 2).coerceAtLeast(0.0)
+                    val maxBmi = allValues.max() + 2
                     val bmiRange = maxBmi - minBmi
 
                     fun bmiToY(bmi: Double): Float {
@@ -542,10 +535,10 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
 
                     // ── Background Zones ──────────────────────────────
                     val zones = listOf(
-                        Triple(0.0, 18.5, ZoneUnderweight.copy(alpha = 0.06f)),
-                        Triple(18.5, 25.0, ZoneNormal.copy(alpha = 0.08f)),
-                        Triple(25.0, 30.0, ZoneOverweight.copy(alpha = 0.06f)),
-                        Triple(30.0, 50.0, ZoneObese.copy(alpha = 0.05f))
+                        Triple(0.0, 18.5, ZoneUnderweight.copy(alpha = if (darkChart) 0.20f else 0.06f)),
+                        Triple(18.5, 25.0, ZoneNormal.copy(alpha = if (darkChart) 0.18f else 0.08f)),
+                        Triple(25.0, 30.0, ZoneOverweight.copy(alpha = if (darkChart) 0.20f else 0.06f)),
+                        Triple(30.0, 50.0, ZoneObese.copy(alpha = if (darkChart) 0.20f else 0.05f))
                     )
 
                     zones.forEach { (low, high, color) ->
@@ -584,8 +577,8 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
                             8f,
                             y + 4f,
                             android.graphics.Paint().apply {
-                                color = surfaceVariant.copy(alpha = 0.4f).hashCode()
-                                textSize = 9.sp.toPx()
+                                color = surfaceVariant.toArgb()
+                                textSize = 14.sp.toPx()
                                 isAntiAlias = true
                             }
                         )
@@ -606,14 +599,14 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
                         // Glow effect
                         drawPath(
                             path = linePath,
-                            color = GraphLineColor.copy(alpha = 0.15f),
+                            color = graphLine.copy(alpha = 0.15f),
                             style = Stroke(width = 8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                         )
 
                         // Main line
                         drawPath(
                             path = linePath,
-                            color = GraphLineColor,
+                            color = graphLine,
                             style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                         )
 
@@ -649,7 +642,7 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
 
                             // Outer circle
                             drawCircle(
-                                color = Color.White,
+                                color = pointHalo,
                                 radius = (dotRadius + 2.dp.toPx()) * dotScale.value,
                                 center = Offset(x, y)
                             )
@@ -672,18 +665,17 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
                     }
 
                     // ── X-Axis Date Labels ────────────────────────────
-                    val labelCount = (points.size).coerceAtMost(5)
-                    val step = ((points.size - 1).toFloat() / (labelCount - 1).coerceAtLeast(1)).toInt().coerceAtLeast(1)
-                    for (i in points.indices step step) {
+                    for (i in trendTickIndices(points.size, if (xLabels.any { it.length > 8 }) 2 else 3)) {
                         val x = indexToX(i)
-                        val dateStr = formatShortDate(points[i].timestamp)
+                        val dateStr = xLabels[i]
                         drawContext.canvas.nativeCanvas.drawText(
                             dateStr,
-                            x - 16f,
+                            x.coerceIn(14.sp.toPx() * dateStr.length * .26f,
+                                width - 14.sp.toPx() * dateStr.length * .26f),
                             height - 6f,
                             android.graphics.Paint().apply {
-                                color = surfaceVariant.copy(alpha = 0.4f).hashCode()
-                                textSize = 9.sp.toPx()
+                                color = surfaceVariant.toArgb()
+                                textSize = 14.sp.toPx()
                                 isAntiAlias = true
                                 textAlign = android.graphics.Paint.Align.CENTER
                             }
@@ -694,9 +686,10 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
 
             // Zone legend
             Spacer(modifier = Modifier.height(8.dp))
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 ZoneLegend(ZoneUnderweight, "Under")
                 Spacer(modifier = Modifier.width(12.dp))
@@ -706,6 +699,14 @@ private fun BmiTrendGraph(points: List<BmiTrendPoint>) {
                 Spacer(modifier = Modifier.width(12.dp))
                 ZoneLegend(ZoneObese, "Obese")
             }
+            ChartPointPicker(
+                labels = points.map { "${formatFullDate(it.timestamp)} · ${String.format("%.1f", it.bmiValue)} BMI" },
+                selectedIndex = points.indexOf(selectedPoint),
+                onSelect = { selectedPoint = points[it] }
+            )
+            ChartReadings("BMI readings", points.map {
+                formatFullDate(it.timestamp) to "BMI ${String.format("%.1f", it.bmiValue)} · ${it.category.label} · ${it.inputSummary}"
+            })
         }
     }
 }
@@ -715,7 +716,7 @@ private fun LegendDot(color: Color, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(color))
         Spacer(modifier = Modifier.width(4.dp))
-        Text(label, style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp), color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
+        Text(label, style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp), color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant))
     }
 }
 
@@ -724,12 +725,12 @@ private fun ZoneLegend(color: Color, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.size(10.dp, 6.dp).clip(RoundedCornerShape(2.dp)).background(color.copy(alpha = 0.4f)))
         Spacer(modifier = Modifier.width(4.dp))
-        Text(label, style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp), color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
+        Text(label, style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp), color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant))
     }
 }
 
 @Composable
-private fun PointTooltip(point: BmiTrendPoint, onDismiss: () -> Unit) {
+private fun PointTooltip(point: BmiTrendPoint, onDismiss: (() -> Unit)?) {
     val catColor = bmiCategoryColor(point.category)
     Surface(
         shape = RoundedCornerShape(12.dp),
@@ -747,17 +748,17 @@ private fun PointTooltip(point: BmiTrendPoint, onDismiss: () -> Unit) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     "BMI ${String.format("%.1f", point.bmiValue)} — ${point.category.label}",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = catColor
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp).copy(fontWeight = FontWeight.Bold),
+                    color = AppColors.text(catColor)
                 )
                 Text(
                     "${formatFullDate(point.timestamp)} • ${point.inputSummary}",
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
+                    color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant)
                 )
             }
-            IconButton(onClick = onDismiss, modifier = Modifier.size(24.dp)) {
-                Icon(Icons.Filled.Close, "Dismiss", modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f))
+            if (onDismiss != null) IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
+                Icon(Icons.Filled.Close, "Dismiss", modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -765,13 +766,14 @@ private fun PointTooltip(point: BmiTrendPoint, onDismiss: () -> Unit) {
 
 // ─── Statistics Card ──────────────────────────────────────────────────────────
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StatisticsCard(stats: BmiTrendStats) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f)
+            containerColor = AppColors.surface(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f))
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
@@ -786,29 +788,31 @@ private fun StatisticsCard(stats: BmiTrendStats) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                maxItemsInEachRow = 2
             ) {
                 StatItem(
                     label = "Current",
                     value = String.format("%.1f", stats.currentBmi),
-                    color = bmiCategoryColor(stats.currentCategory)
+                    color = bmiCategoryColor(stats.currentCategory), modifier = Modifier.weight(1f)
                 )
                 StatItem(
                     label = "Average",
                     value = String.format("%.1f", stats.averageBmi),
-                    color = bmiCategoryColor(BmiCategory.fromBmi(stats.averageBmi))
+                    color = bmiCategoryColor(BmiCategory.fromBmi(stats.averageBmi)), modifier = Modifier.weight(1f)
                 )
                 StatItem(
                     label = "Lowest",
                     value = String.format("%.1f", stats.lowestBmi),
-                    color = bmiCategoryColor(BmiCategory.fromBmi(stats.lowestBmi))
+                    color = bmiCategoryColor(BmiCategory.fromBmi(stats.lowestBmi)), modifier = Modifier.weight(1f)
                 )
                 StatItem(
                     label = "Highest",
                     value = String.format("%.1f", stats.highestBmi),
-                    color = bmiCategoryColor(BmiCategory.fromBmi(stats.highestBmi))
+                    color = bmiCategoryColor(BmiCategory.fromBmi(stats.highestBmi)), modifier = Modifier.weight(1f)
                 )
             }
 
@@ -822,8 +826,8 @@ private fun StatisticsCard(stats: BmiTrendStats) {
             ) {
                 Text(
                     "${stats.totalReadings} total readings",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                 )
             }
         }
@@ -831,18 +835,18 @@ private fun StatisticsCard(stats: BmiTrendStats) {
 }
 
 @Composable
-private fun StatItem(label: String, value: String, color: Color) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+private fun StatItem(label: String, value: String, color: Color, modifier: Modifier = Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             value,
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-            color = color
+            color = AppColors.text(color)
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
+            color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant)
         )
     }
 }
@@ -854,7 +858,7 @@ private fun formatShortDate(timestamp: Long): String {
 }
 
 private fun formatFullDate(timestamp: Long): String {
-    return SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(Date(timestamp))
+    return SimpleDateFormat("MMM dd, yyyy HH:mm:ss", Locale.getDefault()).format(Date(timestamp))
 }
 
 private fun formatTimeSince(timestamp: Long): String {

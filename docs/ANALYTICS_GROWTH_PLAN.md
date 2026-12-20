@@ -28,7 +28,6 @@ The analytics adapter is intentionally small. If the provider changes, feature c
 | `water_logged` / `weight_logged` | source only | Do quick logging paths create a second session? |
 | `health_connect_connected` | permission type (steps or weight) | Is optional Health Connect useful after explanation? |
 | `insight_opened` | insight type | Do explainable trends lead to deeper review? |
-| `ai_assistant_opened` | entry point | Is the optional assistant discoverable without becoming the product? |
 | `weekly_report_opened` | report type | Are summaries a healthy return reason? |
 | `report_exported` | report type, format | Which user-controlled sharing paths are useful? |
 | `reminder_enabled` | reminder type | Do opt-in prompts support retention without spam? |
@@ -58,7 +57,6 @@ Use privacy-preserving cohorts such as app version, country/region supplied by t
 - Calculator open-to-completion rate by calculator id
 - Tracker adoption and repeat logging rate
 - Health Connect connection rate by permission type
-- AI assistant opens and safe-response completion rate (counts only)
 - Weekly report open and export usage
 - Reminder enablement and disablement (counts only)
 

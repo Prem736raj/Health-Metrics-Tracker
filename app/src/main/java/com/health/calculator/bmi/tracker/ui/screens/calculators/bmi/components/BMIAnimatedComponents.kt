@@ -1,5 +1,7 @@
 package com.health.calculator.bmi.tracker.ui.screens.calculators.bmi.components
 
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailColors as AppColors
+
 import androidx.compose.ui.res.stringResource
 import com.health.calculator.bmi.tracker.R
 
@@ -100,7 +102,7 @@ fun AnimatedInputField(
                 else MaterialTheme.colorScheme.primary,
                 unfocusedBorderColor = if (isError)
                     MaterialTheme.colorScheme.error.copy(alpha = 0.5f)
-                else MaterialTheme.colorScheme.outlineVariant,
+                else if (AppColors.isDark) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.outlineVariant,
                 errorBorderColor = MaterialTheme.colorScheme.error
             )
         )
@@ -130,9 +132,9 @@ fun AnimatedInputField(
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
                     text = errorMessage ?: "",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                    fontSize = 12.sp
+                    style = if (AppColors.active) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodySmall,
+                    color = if (AppColors.active) AppColors.Danger else MaterialTheme.colorScheme.error,
+                    fontSize = if (AppColors.active) 14.sp else 12.sp
                 )
             }
         }
@@ -147,7 +149,8 @@ fun AnimatedCalculateButton(
     onClick: () -> Unit,
     isLoading: Boolean = false,
     enabled: Boolean = true,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    text: String? = null
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -234,7 +237,7 @@ fun AnimatedCalculateButton(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = stringResource(R.string.txt_calculate_bmi),
+                        text = text ?: stringResource(R.string.txt_calculate_bmi),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -281,7 +284,7 @@ fun AnimatedClearButton(
         Spacer(modifier = Modifier.width(6.dp))
         Text(
             text = stringResource(R.string.txt_clear_all_1),
-            color = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
+            color = if (AppColors.active) AppColors.Danger else MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
             fontWeight = FontWeight.Medium
         )
     }
@@ -352,20 +355,20 @@ fun AnimatedBMIResultValue(
             text = String.format("%.1f", animatedBMI.value),
             style = MaterialTheme.typography.displayLarge,
             fontWeight = FontWeight.Bold,
-            color = categoryColor,
+            color = AppColors.text(categoryColor),
             fontSize = 56.sp
         )
         Spacer(modifier = Modifier.height(4.dp))
         Surface(
             shape = RoundedCornerShape(20.dp),
-            color = categoryColor.copy(alpha = 0.12f),
+            color = AppColors.surface(categoryColor.copy(alpha = 0.12f)),
             border = BorderStroke(1.dp, categoryColor.copy(alpha = 0.3f))
         ) {
             Text(
                 text = category,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = categoryColor,
+                color = AppColors.text(categoryColor),
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
             )
         }

@@ -1,6 +1,7 @@
 // File: com/health/calculator/bmi/tracker/ui/screens/bmr/components/BMRResultSection.kt
 package com.health.calculator.bmi.tracker.ui.screens.bmr.components
 
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailColors as AppColors
 import androidx.compose.ui.res.stringResource
 import com.health.calculator.bmi.tracker.R
 
@@ -121,19 +122,25 @@ private fun PrimaryBMRCard(
     ) {
         Column(
             modifier = Modifier.padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.Start
         ) {
-            // Flame Animation
-            FlameVisual(bmrValue = resultData.primaryBMR)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.LocalFireDepartment, null,
+                    tint = AppColors.Accent, modifier = Modifier.size(24.dp))
+                Spacer(Modifier.width(10.dp))
+                Text("Resting energy estimate", style = MaterialTheme.typography.titleMedium,
+                    color = AppColors.Secondary)
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
             // BMR Value
             Text(
                 text = "${animatedValue.value.toInt()}",
-                style = MaterialTheme.typography.displayLarge,
+                style = MaterialTheme.typography.displayLarge.copy(
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace),
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+                color = AppColors.text(MaterialTheme.colorScheme.primary),
                 fontSize = 56.sp
             )
 
@@ -150,15 +157,16 @@ private fun PrimaryBMRCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Surface(
                     onClick = onToggleUnit,
+                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
                     shape = RoundedCornerShape(8.dp),
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
                 ) {
                     Text(
-                        text = if (showKJ) "kcal" else "kJ",
-                        style = MaterialTheme.typography.labelSmall,
+                        text = if (showKJ) "Use kcal" else "Use kJ",
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        color = AppColors.text(MaterialTheme.colorScheme.primary),
+                        modifier = Modifier.wrapContentSize().padding(horizontal = 12.dp, vertical = 10.dp)
                     )
                 }
             }
@@ -166,6 +174,8 @@ private fun PrimaryBMRCard(
             Spacer(modifier = Modifier.height(12.dp))
 
             // Formula tag
+            HorizontalDivider(color = AppColors.Outline)
+            Spacer(modifier = Modifier.height(12.dp))
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f)
@@ -183,7 +193,7 @@ private fun PrimaryBMRCard(
                     Spacer(modifier = Modifier.width(5.dp))
                     Text(
                         text = resultData.selectedFormula.displayName,
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp),
                         color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
@@ -212,9 +222,9 @@ private fun PrimaryBMRCard(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = level.label,
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp),
                         fontWeight = FontWeight.SemiBold,
-                        color = getLevelColor(level)
+                        color = AppColors.text(getLevelColor(level))
                     )
                 }
             }
@@ -227,6 +237,8 @@ private fun PrimaryBMRCard(
 // ============================================================
 @Composable
 private fun FlameVisual(bmrValue: Float) {
+
+
     val infiniteTransition = rememberInfiniteTransition(label = "flame")
 
     val flameScale by infiniteTransition.animateFloat(
@@ -314,7 +326,7 @@ private fun InterpretationCard(resultData: BMRResultData) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+            containerColor = AppColors.surface(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f))
         )
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -347,7 +359,7 @@ private fun InterpretationCard(resultData: BMRResultData) {
 
             Text(
                 text = level.description,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 lineHeight = 18.sp
             )
@@ -430,13 +442,13 @@ private fun BMRBreakdownCard(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+                    containerColor = AppColors.surface(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
                 )
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(
                         text = stringResource(R.string.txt_unit_conversion),
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp),
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -449,7 +461,7 @@ private fun BMRBreakdownCard(
                             text = "${resultData.primaryBMR.toInt()} kcal/day",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.primary
+                            color = AppColors.text(MaterialTheme.colorScheme.primary)
                         )
                         Text(
                             text = stringResource(R.string.txt_text_placeholder_26),
@@ -460,7 +472,7 @@ private fun BMRBreakdownCard(
                             text = "${resultData.bmrInKJ.toInt()} kJ/day",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.tertiary
+                            color = AppColors.text(MaterialTheme.colorScheme.tertiary)
                         )
                     }
                 }
@@ -488,12 +500,12 @@ private fun BreakdownItem(
             text = value,
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
-            color = color
+            color = AppColors.text(color)
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
@@ -559,7 +571,7 @@ private fun FormulaComparisonCard(resultData: BMRResultData) {
                         ) {
                             Text(
                                 text = "${resultData.allFormulaResults.size}",
-                                style = MaterialTheme.typography.labelSmall,
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
@@ -599,9 +611,9 @@ private fun FormulaComparisonCard(resultData: BMRResultData) {
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(10.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(
+                                containerColor = AppColors.surface(MaterialTheme.colorScheme.tertiaryContainer.copy(
                                     alpha = 0.3f
-                                )
+                                ))
                             )
                         ) {
                             Row(
@@ -613,7 +625,7 @@ private fun FormulaComparisonCard(resultData: BMRResultData) {
                                 Column {
                                     Text(
                                         text = stringResource(R.string.txt_range),
-                                        style = MaterialTheme.typography.labelSmall,
+                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                     Text(
@@ -626,27 +638,27 @@ private fun FormulaComparisonCard(resultData: BMRResultData) {
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text(
                                         text = stringResource(R.string.txt_difference),
-                                        style = MaterialTheme.typography.labelSmall,
+                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                     Text(
                                         text = "${resultData.bmrRange.toInt()} kcal",
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = MaterialTheme.colorScheme.tertiary
+                                        color = AppColors.text(MaterialTheme.colorScheme.tertiary)
                                     )
                                 }
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text(
                                         text = stringResource(R.string.txt_average),
-                                        style = MaterialTheme.typography.labelSmall,
+                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                     Text(
                                         text = "${resultData.averageBMR.toInt()} kcal",
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = MaterialTheme.colorScheme.primary
+                                        color = AppColors.text(MaterialTheme.colorScheme.primary)
                                     )
                                 }
                             }
@@ -696,9 +708,9 @@ private fun FormulaComparisonCard(resultData: BMRResultData) {
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = "$unavailableCount formula(s) not shown (require body fat % input)",
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = 11.sp
+                                fontSize = 14.sp
                             )
                         }
                     }
@@ -740,7 +752,7 @@ private fun FormulaComparisonBar(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(10.dp),
-        colors = CardDefaults.cardColors(containerColor = bgColor),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface(bgColor)),
         border = if (isSelected) androidx.compose.foundation.BorderStroke(
             1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
         ) else null
@@ -759,10 +771,10 @@ private fun FormulaComparisonBar(
                 ) {
                     Text(
                         text = formulaName,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurface
+                        color = AppColors.text(if (isSelected) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.onSurface)
                     )
                     if (isSelected) {
                         Spacer(modifier = Modifier.width(4.dp))
@@ -790,8 +802,8 @@ private fun FormulaComparisonBar(
                         ) {
                             Text(
                                 text = stringResource(R.string.txt_bf),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontSize = 9.sp,
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
+                                fontSize = 14.sp,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer,
                                 modifier = Modifier.padding(horizontal = 3.dp, vertical = 1.dp)
                             )
@@ -802,8 +814,8 @@ private fun FormulaComparisonBar(
                     text = "${value.toInt()} kcal",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    color = if (isSelected) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurface
+                    color = AppColors.text(if (isSelected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurface)
                 )
             }
 

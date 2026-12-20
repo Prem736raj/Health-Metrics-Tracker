@@ -1,5 +1,8 @@
 package com.health.calculator.bmi.tracker.ui.components.history
 
+import com.health.calculator.bmi.tracker.ui.components.SupportingWrapRow
+
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailColors as AppColors
 import androidx.compose.ui.res.stringResource
 import com.health.calculator.bmi.tracker.R
 
@@ -43,11 +46,11 @@ fun HistoryEntryCard(
     val haptic = LocalHapticFeedback.current
 
     val categoryIndicatorColor = when (entry.categoryColor) {
-        CategoryColor.GREEN -> HealthColors.Healthy
-        CategoryColor.YELLOW -> HealthColors.Warning
-        CategoryColor.ORANGE -> HealthColors.Caution
-        CategoryColor.RED -> HealthColors.Danger
-        CategoryColor.BLUE -> HealthColors.Info
+        CategoryColor.GREEN -> if (AppColors.active) AppColors.Success else HealthColors.Healthy
+        CategoryColor.YELLOW -> if (AppColors.active) AppColors.Warning else HealthColors.Warning
+        CategoryColor.ORANGE -> if (AppColors.active) AppColors.Warning else HealthColors.Caution
+        CategoryColor.RED -> if (AppColors.active) AppColors.Danger else HealthColors.Danger
+        CategoryColor.BLUE -> if (AppColors.active) AppColors.Accent else HealthColors.Info
         CategoryColor.GRAY -> MaterialTheme.colorScheme.onSurfaceVariant
     }
 
@@ -60,12 +63,14 @@ fun HistoryEntryCard(
                     stiffness = Spring.StiffnessLow
                 )
             ),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(if (AppColors.active) 4.dp else 14.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (entry.isSelected)
+            containerColor = if (AppColors.active) {
+                if (entry.isSelected) AppColors.SurfaceAlt else AppColors.Surface
+            } else AppColors.surface(if (entry.isSelected)
                 MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
             else
-                MaterialTheme.colorScheme.surface
+                MaterialTheme.colorScheme.surface)
         ),
         elevation = CardDefaults.cardElevation(
             defaultElevation = if (entry.isSelected) 4.dp else 2.dp
@@ -100,7 +105,7 @@ fun HistoryEntryCard(
                     Checkbox(
                         checked = entry.isSelected,
                         onCheckedChange = { onLongPress() },
-                        modifier = Modifier.size(24.dp),
+                        modifier = Modifier.size(if (AppColors.active) 48.dp else 24.dp),
                         colors = CheckboxDefaults.colors(
                             checkedColor = MaterialTheme.colorScheme.primary
                         )
@@ -133,7 +138,7 @@ fun HistoryEntryCard(
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
+                        maxLines = if (AppColors.active) Int.MAX_VALUE else 1,
                         overflow = TextOverflow.Ellipsis
                     )
 
@@ -152,9 +157,9 @@ fun HistoryEntryCard(
                             Text(
                                 text = it,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = categoryIndicatorColor,
+                                color = AppColors.text(categoryIndicatorColor),
                                 fontWeight = FontWeight.Medium,
-                                maxLines = 1,
+                                maxLines = if (AppColors.active) Int.MAX_VALUE else 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Spacer(modifier = Modifier.width(8.dp))
@@ -163,7 +168,7 @@ fun HistoryEntryCard(
                         Text(
                             text = entry.formattedTime,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                            color = AppColors.text(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
                         )
                     }
                 }
@@ -174,12 +179,12 @@ fun HistoryEntryCard(
                         text = entry.primaryValue,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = categoryIndicatorColor
+                        color = AppColors.text(categoryIndicatorColor)
                     )
                     Text(
                         text = entry.primaryLabel,
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                        color = AppColors.text(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
                     )
                 }
             }
@@ -201,15 +206,15 @@ fun HistoryEntryCard(
                         Icon(
                             imageVector = Icons.Default.StickyNote2,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                            tint = if (AppColors.active) AppColors.Secondary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = note,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
-                            maxLines = 1,
+                            color = AppColors.text(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)),
+                            maxLines = if (AppColors.active) Int.MAX_VALUE else 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
@@ -226,7 +231,7 @@ fun HistoryEntryCard(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+                        color = if (AppColors.active) AppColors.Outline else MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
                     )
 
                     Spacer(modifier = Modifier.height(12.dp))
@@ -242,7 +247,7 @@ fun HistoryEntryCard(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     // Action buttons
-                    Row(
+                    SupportingWrapRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.End,
                         verticalAlignment = Alignment.CenterVertically
@@ -321,7 +326,7 @@ private fun DetailRow(
         Text(
             text = label,
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+            color = AppColors.text(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
         )
         Text(
             text = value,

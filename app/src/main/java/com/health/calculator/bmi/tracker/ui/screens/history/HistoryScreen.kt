@@ -1,5 +1,9 @@
 package com.health.calculator.bmi.tracker.ui.screens.history
 
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailScreenTheme
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailFeature
+
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailColors as AppColors
 import androidx.compose.ui.res.stringResource
 import com.health.calculator.bmi.tracker.R
 
@@ -42,6 +46,7 @@ fun HistoryScreen(
     viewModel: HistoryViewModel = hiltViewModel(),
     statsViewModel: StatisticsViewModel = hiltViewModel()
 ) {
+    DetailScreenTheme(DetailFeature.HISTORY) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -124,7 +129,7 @@ fun HistoryScreen(
                             Text(
                                 text = "${uiState.groupedEntries.sumOf { it.entries.size }} records total",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                                color = AppColors.text(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
                             )
                         }
                     }
@@ -159,7 +164,11 @@ fun HistoryScreen(
                         }
                     }
                 },
-                scrollBehavior = scrollBehavior
+                scrollBehavior = scrollBehavior,
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = if (AppColors.isDark) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.surface,
+                    scrolledContainerColor = if (AppColors.isDark) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer
+                )
             )
         }
     ) { paddingValues ->
@@ -213,15 +222,15 @@ fun HistoryScreen(
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { viewModel.onSearchQueryChange("") }) {
-                                    Icon(Icons.Default.Clear, null)
+                                    Icon(Icons.Default.Clear, "Clear search")
                                 }
                             }
                         },
                         shape = RoundedCornerShape(12.dp),
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
-                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
-                            focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+                            unfocusedContainerColor = AppColors.SurfaceAlt,
+                            focusedContainerColor = AppColors.SurfaceAlt
                         )
                     )
 
@@ -324,7 +333,7 @@ fun HistoryScreen(
             ExportBottomSheet(
                 onDismiss = { viewModel.showExportSheet(false) },
                 onExport = viewModel::startExport,
-                onScheduleSettings = { 
+                onScheduleSettings = {
                     viewModel.showExportSheet(false)
                     viewModel.showScheduleDialog(true)
                 },
@@ -363,5 +372,6 @@ fun HistoryScreen(
                 }
             )
         }
+    }
     }
 }

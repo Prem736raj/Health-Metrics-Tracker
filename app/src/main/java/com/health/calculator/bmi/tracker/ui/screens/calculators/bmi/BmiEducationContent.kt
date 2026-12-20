@@ -1,5 +1,6 @@
 package com.health.calculator.bmi.tracker.ui.screens.calculators.bmi
 
+import com.health.calculator.bmi.tracker.ui.components.detail.DetailColors as AppColors
 import androidx.compose.ui.res.stringResource
 import com.health.calculator.bmi.tracker.R
 
@@ -165,11 +166,13 @@ fun BmiEducationContent(
 
 @Composable
 private fun EducationHeader() {
+
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = EducationAccent.copy(alpha = 0.05f)
+            containerColor = AppColors.surface(EducationAccent.copy(alpha = 0.05f))
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
@@ -196,7 +199,7 @@ private fun EducationHeader() {
                 Icon(
                     imageVector = Icons.Filled.MenuBook,
                     contentDescription = null,
-                    tint = EducationAccent,
+                    tint = AppColors.icon(EducationAccent),
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -213,8 +216,8 @@ private fun EducationHeader() {
                 )
                 Text(
                     text = stringResource(R.string.txt_understand_your_results_and_wh),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                     lineHeight = 18.sp
                 )
             }
@@ -244,7 +247,7 @@ private fun ExpandableEducationCard(
             ),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f)
+            containerColor = AppColors.surface(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f))
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
@@ -271,7 +274,7 @@ private fun ExpandableEducationCard(
                     Icon(
                         imageVector = section.icon,
                         contentDescription = null,
-                        tint = section.iconColor,
+                        tint = AppColors.icon(section.iconColor),
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -290,7 +293,7 @@ private fun ExpandableEducationCard(
                 Icon(
                     imageVector = Icons.Filled.ExpandMore,
                     contentDescription = if (isExpanded) "Collapse" else "Expand",
-                    tint = section.iconColor.copy(alpha = 0.6f),
+                    tint = AppColors.secondaryText(section.iconColor.copy(alpha = 0.6f)),
                     modifier = Modifier
                         .size(22.dp)
                         .rotate(expandRotation)
@@ -384,7 +387,7 @@ private fun HowCalculatedContent() {
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp),
             colors = CardDefaults.cardColors(
-                containerColor = HealthColors.BelowNormal.copy(alpha = 0.06f)
+                containerColor = AppColors.surface(HealthColors.BelowNormal.copy(alpha = 0.06f))
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
@@ -394,11 +397,11 @@ private fun HowCalculatedContent() {
             ) {
                 Text(
                     text = stringResource(R.string.txt_bmi_formula),
-                    style = MaterialTheme.typography.labelMedium.copy(
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp).copy(
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp
                     ),
-                    color = HealthColors.BelowNormal
+                    color = AppColors.text(HealthColors.BelowNormal)
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -416,10 +419,10 @@ private fun HowCalculatedContent() {
                     ) {
                         Text(
                             text = stringResource(R.string.txt_metric),
-                            style = MaterialTheme.typography.labelSmall.copy(
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp).copy(
                                 fontWeight = FontWeight.SemiBold
                             ),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                            color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant)
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
@@ -454,10 +457,10 @@ private fun HowCalculatedContent() {
                     ) {
                         Text(
                             text = stringResource(R.string.txt_imperial),
-                            style = MaterialTheme.typography.labelSmall.copy(
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp).copy(
                                 fontWeight = FontWeight.SemiBold
                             ),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                            color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant)
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
@@ -524,7 +527,7 @@ private fun CategoriesContent() {
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+                containerColor = AppColors.surface(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
@@ -537,27 +540,27 @@ private fun CategoriesContent() {
                 ) {
                     Text(
                         text = stringResource(R.string.txt_category),
-                        style = MaterialTheme.typography.labelSmall.copy(
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp).copy(
                             fontWeight = FontWeight.Bold
                         ),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                        color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                         modifier = Modifier.weight(1.1f)
                     )
                     Text(
                         text = stringResource(R.string.txt_bmi_range),
-                        style = MaterialTheme.typography.labelSmall.copy(
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp).copy(
                             fontWeight = FontWeight.Bold
                         ),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                        color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                         modifier = Modifier.weight(0.7f),
                         textAlign = TextAlign.Center
                     )
                     Text(
                         text = stringResource(R.string.txt_risk),
-                        style = MaterialTheme.typography.labelSmall.copy(
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp).copy(
                             fontWeight = FontWeight.Bold
                         ),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                        color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                         modifier = Modifier.weight(0.7f),
                         textAlign = TextAlign.End
                     )
@@ -593,20 +596,20 @@ private fun CategoriesContent() {
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = cat.name,
-                            style = MaterialTheme.typography.bodySmall.copy(
+                            style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = if (cat.name == "Normal Weight") FontWeight.Bold else FontWeight.Medium
                             ),
-                            color = if (cat.name == "Normal Weight")
+                            color = AppColors.text(if (cat.name == "Normal Weight")
                                 cat.color
                             else
-                                MaterialTheme.colorScheme.onSurface,
+                                MaterialTheme.colorScheme.onSurface),
                             modifier = Modifier.weight(1f)
                         )
 
                         // BMI range
                         Text(
                             text = cat.range,
-                            style = MaterialTheme.typography.bodySmall.copy(
+                            style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = FontWeight.Medium
                             ),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -617,11 +620,11 @@ private fun CategoriesContent() {
                         // Risk level
                         Text(
                             text = cat.risk,
-                            style = MaterialTheme.typography.bodySmall.copy(
+                            style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = FontWeight.Medium,
-                                fontSize = 11.sp
+                                fontSize = 14.sp
                             ),
-                            color = cat.color,
+                            color = AppColors.text(cat.color),
                             modifier = Modifier.weight(0.7f),
                             textAlign = TextAlign.End
                         )
@@ -712,8 +715,8 @@ private fun LimitationsContent() {
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = item.description,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                             lineHeight = 18.sp
                         )
                     }
@@ -814,10 +817,10 @@ private fun TipsContent() {
                     ) {
                         Text(
                             text = tip.number.toString(),
-                            style = MaterialTheme.typography.labelSmall.copy(
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp).copy(
                                 fontWeight = FontWeight.Bold
                             ),
-                            color = tip.color
+                            color = AppColors.text(tip.color)
                         )
                     }
 
@@ -843,8 +846,8 @@ private fun TipsContent() {
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = tip.description,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                             lineHeight = 18.sp
                         )
                     }
@@ -909,8 +912,8 @@ private fun WhenDoctorContent() {
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
                             text = trigger.text,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                             lineHeight = 18.sp
                         )
                     }
@@ -943,13 +946,13 @@ private fun WhenDoctorContent() {
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontWeight = FontWeight.SemiBold
                         ),
-                        color = MaterialTheme.colorScheme.error
+                        color = AppColors.text(MaterialTheme.colorScheme.error)
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.txt_a_healthcare_professional_can_),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                         lineHeight = 18.sp
                     )
                 }
@@ -965,7 +968,7 @@ private fun ContentText(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+        color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
         lineHeight = 22.sp
     )
 }
@@ -977,7 +980,7 @@ private fun HighlightBox(
 ) {
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = EducationAccent.copy(alpha = 0.04f),
+        color = AppColors.surface(EducationAccent.copy(alpha = 0.04f)),
         border = androidx.compose.foundation.BorderStroke(
             0.5.dp, EducationAccent.copy(alpha = 0.12f)
         )
@@ -989,7 +992,7 @@ private fun HighlightBox(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = EducationAccent,
+                tint = AppColors.icon(EducationAccent),
                 modifier = Modifier
                     .size(18.dp)
                     .padding(top = 1.dp)
@@ -997,8 +1000,8 @@ private fun HighlightBox(
             Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                style = MaterialTheme.typography.bodyMedium,
+                color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
                 lineHeight = 18.sp
             )
         }
@@ -1014,7 +1017,7 @@ private fun KeyPoint(
         Text(
             text = stringResource(R.string.txt_text_placeholder_3),
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-            color = EducationAccent,
+            color = AppColors.text(EducationAccent),
             modifier = Modifier.padding(end = 8.dp)
         )
         Text(
@@ -1024,8 +1027,8 @@ private fun KeyPoint(
                 }
                 append(value)
             },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            style = MaterialTheme.typography.bodyMedium,
+            color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
             lineHeight = 18.sp
         )
     }
@@ -1039,14 +1042,15 @@ private fun EducationDisclaimer() {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.1f))
+            .background(AppColors.surface(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.1f)))
+            .then(if (AppColors.isDark) Modifier.border(1.dp, AppColors.Warning, RoundedCornerShape(12.dp)) else Modifier)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.Top
     ) {
         Icon(
             imageVector = Icons.Outlined.Info,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.error.copy(alpha = 0.5f),
+            tint = AppColors.icon(MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
             modifier = Modifier
                 .size(14.dp)
                 .offset { IntOffset(0, 4) }
@@ -1054,9 +1058,9 @@ private fun EducationDisclaimer() {
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = stringResource(R.string.txt_this_educational_content_is_fo_2),
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-            lineHeight = 16.sp
+            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
+            color = AppColors.secondaryText(MaterialTheme.colorScheme.onSurfaceVariant),
+            lineHeight = 20.sp
         )
     }
 }
