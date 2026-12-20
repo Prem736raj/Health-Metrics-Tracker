@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Assessment
-import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Description
@@ -192,7 +191,6 @@ private fun CalculatorsHubContent(onOpen: (CalculatorDestination) -> Unit) {
 fun InsightsHubScreen(
     onOpenWeeklyReport: () -> Unit,
     onOpenTrends: () -> Unit,
-    onOpenAssistant: () -> Unit,
     onOpenAchievements: () -> Unit,
     onOpenArticles: () -> Unit,
     onOpenHistory: () -> Unit,
@@ -200,7 +198,7 @@ fun InsightsHubScreen(
     onOpenInsight: (String) -> Unit = { onOpenHistory() }
 ) {
     com.health.calculator.bmi.tracker.ui.theme.ForestScreenTheme {
-        InsightsHubContent(onOpenWeeklyReport, onOpenTrends, onOpenAssistant, onOpenAchievements, onOpenArticles, onOpenHistory, insights, onOpenInsight)
+        InsightsHubContent(onOpenWeeklyReport, onOpenTrends, onOpenAchievements, onOpenArticles, onOpenHistory, insights, onOpenInsight)
     }
 }
 
@@ -209,7 +207,6 @@ fun InsightsHubScreen(
 private fun InsightsHubContent(
     onOpenWeeklyReport: () -> Unit,
     onOpenTrends: () -> Unit,
-    onOpenAssistant: () -> Unit,
     onOpenAchievements: () -> Unit,
     onOpenArticles: () -> Unit,
     onOpenHistory: () -> Unit,
@@ -217,7 +214,7 @@ private fun InsightsHubContent(
     onOpenInsight: (String) -> Unit = { onOpenHistory() }
 ) {
     if (com.health.calculator.bmi.tracker.ui.theme.AppColors.isDark || com.health.calculator.bmi.tracker.ui.components.forest.LocalBotanicalScreen.current) {
-        ForestInsightsHubScreen(onOpenWeeklyReport, onOpenTrends, onOpenAssistant, onOpenAchievements, onOpenArticles, onOpenHistory, insights, onOpenInsight)
+        ForestInsightsHubScreen(onOpenWeeklyReport, onOpenTrends, onOpenAchievements, onOpenArticles, onOpenHistory, insights, onOpenInsight)
         return
     }
     HubScaffold(
@@ -247,7 +244,6 @@ private fun InsightsHubContent(
             }
             item { HubActionCard("Weekly wellness summary", "Compare your check-ins with the previous week", Icons.Outlined.Assessment, onOpenWeeklyReport, MaterialTheme.colorScheme.primary) }
             item { HubActionCard("Trends", "Review your weight trend; use Track for water and blood pressure logs", Icons.Outlined.Timeline, onOpenTrends, HealthColors.Good) }
-            item { HubActionCard("AI Wellness Assistant", "Ask general wellness questions with optional context", Icons.Outlined.AutoAwesome, onOpenAssistant, MaterialTheme.colorScheme.tertiary) }
             item { HubActionCard("Milestones", "Celebrate consistent, non-competitive progress", Icons.Outlined.Flag, onOpenAchievements, HealthColors.Healthy) }
             item { HubActionCard("Learn", "Read practical, evidence-informed explainers", Icons.Outlined.ShowChart, onOpenArticles, HealthColors.Info) }
             item { HubActionCard("All history", "Open the detailed history and export tools", Icons.Outlined.History, onOpenHistory, MaterialTheme.colorScheme.primary) }

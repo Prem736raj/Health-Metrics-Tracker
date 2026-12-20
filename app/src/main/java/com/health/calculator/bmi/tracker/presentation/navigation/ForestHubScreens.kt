@@ -153,7 +153,7 @@ internal fun ForestCalculatorsHubScreen(onOpen: (CalculatorDestination) -> Unit)
 
 @Composable
 internal fun ForestInsightsHubScreen(
-    onOpenWeeklyReport: () -> Unit, onOpenTrends: () -> Unit, onOpenAssistant: () -> Unit,
+    onOpenWeeklyReport: () -> Unit, onOpenTrends: () -> Unit,
     onOpenAchievements: () -> Unit, onOpenArticles: () -> Unit, onOpenHistory: () -> Unit,
     insights: List<WellnessInsight>, onOpenInsight: (String) -> Unit
 ) {
@@ -170,7 +170,6 @@ internal fun ForestInsightsHubScreen(
             }
             item { ForestActionRow(ForestAction("Weekly wellness summary", "Compare your check-ins with the previous week", Icons.Outlined.CalendarMonth, onOpenWeeklyReport)) }
             item { ForestActionRow(ForestAction("Trends", "Review your weight trend; use Track for water and blood pressure logs", ForestIcons.Trend, onOpenTrends)) }
-            item { ForestActionRow(ForestAction("AI Wellness Assistant", "Ask general wellness questions with optional context", Icons.Filled.AutoAwesome, onOpenAssistant)) }
             item { ForestActionRow(ForestAction("Milestones", "Celebrate consistent, non-competitive progress", Icons.Filled.EmojiEvents, onOpenAchievements)) }
             item { ForestActionRow(ForestAction("Learn", "Read practical, evidence-informed explainers", Icons.AutoMirrored.Filled.MenuBook, onOpenArticles)) }
             item { ForestActionRow(ForestAction("All history", "Open the detailed history and export tools", Icons.Outlined.History, onOpenHistory)) }

@@ -54,10 +54,6 @@ enum class ProductAnalyticsEvent(
         eventName = "insight_opened",
         allowedParameterKeys = setOf("insight_type")
     ),
-    AI_ASSISTANT_OPENED(
-        eventName = "ai_assistant_opened",
-        allowedParameterKeys = setOf("entry_point")
-    ),
     WEEKLY_REPORT_OPENED(
         eventName = "weekly_report_opened",
         allowedParameterKeys = setOf("report_type")
@@ -92,7 +88,7 @@ object NoOpProductAnalytics : ProductAnalytics {
  *
  * Unknown keys and values are dropped instead of forwarded. This prevents a
  * future call site from accidentally sending BMI, weight, blood pressure,
- * notes, AI text, profile fields, or any other sensitive value.
+ * notes, profile fields, or any other sensitive value.
  */
 object ProductAnalyticsPolicy {
     const val MAX_PARAMETER_VALUE_LENGTH = 40
